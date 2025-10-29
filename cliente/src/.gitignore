@@ -1,0 +1,97 @@
+# Archivo .gitignore para un proyecto monorepo con Cliente (React/Vite) y Servidor (Node.js)
+
+# ===============================================================
+# Reglas Generales para ambos, Cliente y Servidor
+# ===============================================================
+
+# Dependencias de Node.js
+# La carpeta más importante a ignorar. Estas se instalan con 'npm install'.
+node_modules/
+
+# Archivos de log generados por npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Archivos de entorno
+# Contienen claves de API, contraseñas de bases de datos, etc. ¡Nunca deben subirse!
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.development
+.env.production
+
+# ===============================================================
+# Reglas Específicas para el Cliente (React / Vite)
+# ===============================================================
+
+# Carpeta de build de Vite/React. Se genera con 'npm run build'.
+# Es mejor generarla en el servidor de despliegue que subirla.
+cliente/dist/
+cliente/build/
+
+# Registros de errores y reportes de crash de Vite
+cliente/.pnp
+cliente/.pnp.js
+cliente/.pnp.cjs
+
+# Archivos de caché
+cliente/.vite/
+cliente/.npm
+cliente/.next
+cliente/.nuxt
+/out/
+.cache
+
+# Logs
+cliente/logs
+*.log
+
+# ===============================================================
+# Reglas Específicas para el Servidor (Node.js / Express)
+# ===============================================================
+
+# Carpeta de build si usas TypeScript (no es tu caso, pero es bueno tenerlo)
+servidor/dist/
+servidor/build/
+
+# Si copiaste la build del cliente al servidor para servirla estáticamente,
+# puede que quieras ignorarla aquí también para no tenerla duplicada en el repo.
+# Descomenta la siguiente línea si es tu caso:
+# servidor/dist/
+
+# Logs del servidor
+servidor/logs
+*.log
+
+# ===============================================================
+# Archivos del Sistema Operativo y Editores de Código
+# ===============================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+Thumbs.db
+
+# Archivos de configuración de editores
+.idea/      # JetBrains IDEs (WebStorm, etc.)
+.vscode/    # Visual Studio Code (a menos que quieras compartir configuraciones de debug/launch)
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ===============================================================
+# Otros
+# ===============================================================
+
+# Archivos de cobertura de tests
+coverage/
+.nyc_output/
